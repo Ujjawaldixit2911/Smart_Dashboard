@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Dashboard — Login</title>
+  <meta name="description" content="Smart Dashboard — Your all-in-one productivity platform. Track tasks, time, and earn rewards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="auth-body">
+
+  <!-- Animated background orbs -->
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+
+  <div class="auth-container">
+    <!-- Logo / Branding -->
+    <div class="auth-brand">
+      <div class="brand-icon">⚡</div>
+      <h1 class="brand-name">Smart Dashboard</h1>
+      <p class="brand-tagline">Your all-in-one productivity hub</p>
+    </div>
+
+    <!-- Auth Card -->
+    <div class="auth-card glass-card">
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Login</button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Register</button>
+        <div class="tab-indicator" id="tab-indicator"></div>
+      </div>
+
+      <!-- Login Form -->
+      <form class="auth-form active" id="form-login" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <div class="input-wrapper">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password" />
+            <button type="button" class="toggle-pass" onclick="togglePassword('login-password', this)">👁</button>
+          </div>
+        </div>
+        <div id="login-error" class="form-error hidden"></div>
+        <button type="submit" class="btn-primary" id="login-btn">
+          <span class="btn-text">Login</span>
+          <span class="btn-loader hidden">⏳</span>
+        </button>
+
+        <!-- Divider -->
+        <div class="auth-divider">
+          <span></span><p>or continue with</p><span></span>
+        </div>
+
+        <!-- Google Sign-In Button -->
+        <div id="google-signin-login" class="google-btn-wrapper"></div>
+
+        <p class="form-switch">Don't have an account? <a href="#" onclick="switchTab('register')">Register here</a></p>
+      </form>
+
+      <!-- Register Form -->
+      <form class="auth-form" id="form-register" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <div class="input-wrapper">
+            <span class="input-icon">👤</span>
+            <input type="text" id="reg-name" placeholder="Your full name" required autocomplete="name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <div class="input-wrapper">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="reg-email" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="reg-password" placeholder="Min. 6 characters" required minlength="6" autocomplete="new-password" />
+            <button type="button" class="toggle-pass" onclick="togglePassword('reg-password', this)">👁</button>
+          </div>
+        </div>
+        <div id="reg-error" class="form-error hidden"></div>
+        <div id="reg-success" class="form-success hidden"></div>
+        <button type="submit" class="btn-primary" id="reg-btn">
+          <span class="btn-text">Create Account</span>
+          <span class="btn-loader hidden">⏳</span>
+        </button>
+
+        <!-- Divider -->
+        <div class="auth-divider">
+          <span></span><p>or continue with</p><span></span>
+        </div>
+
+        <!-- Google Sign-In Button -->
+        <div id="google-signin-register" class="google-btn-wrapper"></div>
+
+        <p class="form-switch">Already have an account? <a href="#" onclick="switchTab('login')">Login here</a></p>
+      </form>
+    </div>
+
+    <!-- Features row -->
+    <div class="features-row">
+      <div class="feat-chip">✅ Task Manager</div>
+      <div class="feat-chip">⏱ Time Tracker</div>
+      <div class="feat-chip">🤖 AI Assistant</div>
+      <div class="feat-chip">🏆 Rewards</div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

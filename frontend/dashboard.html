@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Dashboard — My Dashboard</title>
+  <meta name="description" content="Smart Dashboard — Manage tasks, track time, chat with AI, and earn productivity rewards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-body">
+
+  <!-- Animated background orbs -->
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+
+  <!-- ====== SIDEBAR ====== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon-sm">⚡</div>
+      <span class="brand-name-sm">SmartDash</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" id="nav-overview" onclick="showSection('overview', this)">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Overview</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-todos" onclick="showSection('todos', this)">
+        <span class="nav-icon">✅</span>
+        <span class="nav-label">Tasks</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-timer" onclick="showSection('timer', this)">
+        <span class="nav-icon">⏱</span>
+        <span class="nav-label">Time Tracker</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-ai" onclick="showSection('ai', this)">
+        <span class="nav-icon">🤖</span>
+        <span class="nav-label">AI Assistant</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-profile" onclick="showSection('profile', this)">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">Profile</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-logout" id="logout-btn" onclick="handleLogout()">
+        <span>🚪</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <main class="main-content" id="main-content">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+      <div class="topbar-title" id="topbar-title">Overview</div>
+      <div class="topbar-user">
+        <span class="user-greeting" id="user-greeting">Hi, User 👋</span>
+        <div class="user-avatar" id="user-avatar">U</div>
+      </div>
+    </header>
+
+    <!-- ===== SECTION: OVERVIEW ===== -->
+    <section class="section active" id="section-overview">
+      <h2 class="section-heading">Dashboard Overview</h2>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card glass-card" id="stat-tasks">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-total-tasks">—</div>
+            <div class="stat-label">Total Tasks</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card" id="stat-completed">
+          <div class="stat-icon">🏅</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-completed-tasks">—</div>
+            <div class="stat-label">Completed</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card" id="stat-time">
+          <div class="stat-icon">⏱</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-today-minutes">—</div>
+            <div class="stat-label">Minutes Today</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card" id="stat-points">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-today-points">—</div>
+            <div class="stat-label">Points Today</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Tasks Preview -->
+      <div class="glass-card overview-panel">
+        <h3 class="panel-title">Recent Tasks</h3>
+        <div id="overview-tasks-list" class="mini-task-list">
+          <p class="empty-state">Loading tasks...</p>
+        </div>
+        <button class="btn-secondary mt-8" onclick="showSection('todos', document.getElementById('nav-todos'))">View All Tasks →</button>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: TODOS ===== -->
+    <section class="section" id="section-todos">
+      <h2 class="section-heading">Task Manager</h2>
+
+      <!-- Add Task Form -->
+      <div class="glass-card add-task-card">
+        <h3 class="panel-title">Add New Task</h3>
+        <div class="add-task-form">
+          <div class="input-row">
+            <div class="input-wrapper flex-1">
+              <span class="input-icon">✏️</span>
+              <input type="text" id="todo-title" placeholder="What needs to be done?" maxlength="200" />
+            </div>
+            <select id="todo-priority" class="select-input">
+              <option value="low">🟢 Low</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="high">🔴 High</option>
+            </select>
+            <input type="date" id="todo-due" class="date-input" />
+            <button class="btn-primary btn-add" id="add-todo-btn" onclick="createTodo()">+ Add</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="task-filters">
+        <button class="filter-btn active" id="filter-all" onclick="filterTodos('all', this)">All</button>
+        <button class="filter-btn" id="filter-pending" onclick="filterTodos('pending', this)">Pending</button>
+        <button class="filter-btn" id="filter-done" onclick="filterTodos('done', this)">Completed</button>
+      </div>
+
+      <!-- Task List -->
+      <div id="todos-list" class="todos-list">
+        <div class="loading-spinner">Loading tasks...</div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: TIMER ===== -->
+    <section class="section" id="section-timer">
+      <h2 class="section-heading">Time Tracker</h2>
+
+      <div class="timer-layout">
+        <!-- Main Timer Card -->
+        <div class="glass-card timer-card">
+          <div class="timer-display" id="timer-display">00:00:00</div>
+          <div class="timer-status" id="timer-status">Ready to start</div>
+          <div class="timer-controls">
+            <button class="btn-timer-start" id="timer-start-btn" onclick="startTimer()">▶ Start Session</button>
+            <button class="btn-timer-stop hidden" id="timer-stop-btn" onclick="stopTimer()">⏹ Stop & Save</button>
+          </div>
+          <div class="timer-hint">
+            <span>💡</span>
+            <span>25+ min = +5 bonus points &nbsp;|&nbsp; 60+ min = +15 bonus points</span>
+          </div>
+        </div>
+
+        <!-- Today Stats -->
+        <div class="glass-card today-stats-card">
+          <h3 class="panel-title">Today's Stats</h3>
+          <div class="today-stat-row">
+            <span class="today-stat-label">Sessions</span>
+            <span class="today-stat-value" id="ts-sessions">—</span>
+          </div>
+          <div class="today-stat-row">
+            <span class="today-stat-label">Total Time</span>
+            <span class="today-stat-value" id="ts-minutes">—</span>
+          </div>
+          <div class="today-stat-row">
+            <span class="today-stat-label">Points Earned</span>
+            <span class="today-stat-value gold" id="ts-points">—</span>
+          </div>
+          <div class="sessions-list" id="today-sessions-list">
+            <p class="empty-state">No sessions yet today</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: AI CHAT ===== -->
+    <section class="section" id="section-ai">
+      <h2 class="section-heading">AI Assistant</h2>
+
+      <div class="glass-card chat-card">
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-bubble ai-bubble">
+            <div class="bubble-avatar">🤖</div>
+            <div class="bubble-text">
+              Hello! I'm your Smart Dashboard AI assistant powered by Gemini. Ask me anything — productivity tips, task help, or just chat! You can also send images 🖼️
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-area">
+          <!-- Image preview -->
+          <div id="img-preview-area" class="img-preview-area hidden">
+            <div class="img-preview-inner">
+              <img id="img-preview" src="" alt="Preview" />
+              <button class="remove-img" onclick="removeImage()" title="Remove image">✕</button>
+            </div>
+          </div>
+
+          <div class="chat-input-row">
+            <label for="img-upload" class="btn-attach" title="Attach image">📎</label>
+            <input type="file" id="img-upload" accept="image/*" onchange="handleImageUpload(event)" class="hidden" />
+            <textarea
+              id="chat-input"
+              placeholder="Ask anything..."
+              rows="1"
+              onkeydown="handleChatKey(event)"
+              oninput="autoResizeTextarea(this)"
+            ></textarea>
+            <button class="btn-send" id="send-btn" onclick="sendMessage()">➤</button>
+          </div>
+          <p class="chat-hint">Press Enter to send · Shift+Enter for new line · Max image size ~2MB</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SECTION: PROFILE ===== -->
+    <section class="section" id="section-profile">
+      <h2 class="section-heading">My Profile</h2>
+
+      <div class="profile-layout">
+        <div class="glass-card profile-card">
+          <div class="profile-avatar-big" id="profile-avatar-big">U</div>
+          <h3 class="profile-name" id="profile-name-display">Loading...</h3>
+          <p class="profile-email" id="profile-email-display">—</p>
+        </div>
+
+        <div class="glass-card profile-form-card">
+          <h3 class="panel-title">Edit Profile</h3>
+          <form onsubmit="updateProfile(event)" id="profile-form">
+            <div class="form-group">
+              <label for="profile-name">Full Name</label>
+              <div class="input-wrapper">
+                <span class="input-icon">👤</span>
+                <input type="text" id="profile-name" placeholder="Full name" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="profile-email">Email</label>
+              <div class="input-wrapper">
+                <span class="input-icon">✉️</span>
+                <input type="email" id="profile-email" placeholder="Email address" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="profile-mobile">Mobile (optional)</label>
+              <div class="input-wrapper">
+                <span class="input-icon">📱</span>
+                <input type="tel" id="profile-mobile" placeholder="Mobile number" />
+              </div>
+            </div>
+            <div id="profile-error" class="form-error hidden"></div>
+            <div id="profile-success" class="form-success hidden"></div>
+            <button type="submit" class="btn-primary" id="profile-save-btn">
+              <span class="btn-text">Save Changes</span>
+              <span class="btn-loader hidden">⏳</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/ai.js"></script>
+</body>
+</html>
